@@ -1,0 +1,158 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<style>
+    h2 {
+        text-align: center;
+        color: #198754;
+        margin: 25px 0;
+        font-family: Arial, sans-serif;
+    }
+
+    h3 {
+        color: #333;
+        margin: 20px 0 15px;
+    }
+
+    .checkout-container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: Arial, sans-serif;
+    }
+
+    .order-item {
+        background: white;
+        padding: 15px;
+        margin: 12px 0;
+        border: 1px solid #eee;
+        border-radius: 8px;
+    }
+
+    .order-item h4 {
+        color: #198754;
+        margin-top: 0;
+    }
+
+    .order-item p {
+        margin: 8px 0;
+        color: #555;
+    }
+
+    .total-amount {
+        padding: 15px;
+        background: #e8f5e9;
+        color: #198754;
+        border-radius: 6px;
+        text-align: right;
+    }
+
+    .address-card {
+        background: white;
+        padding: 15px;
+        margin: 15px 0;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .address-card input[type="radio"] {
+        margin-right: 8px;
+        accent-color: #198754;
+    }
+
+    .address-card p {
+        margin: 8px 0;
+        color: #555;
+    }
+
+    button,
+    .checkout-container a {
+        display: inline-block;
+        padding: 10px 18px;
+        margin: 10px 5px 0 0;
+        border: none;
+        border-radius: 5px;
+        background: #198754;
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    button:hover,
+    .checkout-container a:hover {
+        background: #146c43;
+    }
+
+    .back-link {
+        background: #6c757d !important;
+    }
+
+    .back-link:hover {
+        background: #565e64 !important;
+    }
+
+    @media (max-width: 600px) {
+        .checkout-container {
+            margin: 15px;
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="checkout-container">
+
+<h2>Checkout</h2>
+
+<h3>Order Summary</h3>
+
+{% for item in cart_items %}
+
+    <div class="order-item">
+        <h4>{{ item.medicine.name }}</h4>
+        <p>Price: ₹{{ item.medicine.price }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p>Item Total: ₹{{ item.total_price }}</p>
+    </div>
+    <hr>
+{% endfor %}
+
+
+<h3 class="total-amount">Total: ₹{{ total }}</h3>
+<h3>Select Delivery Address</h3>
+
+{% if addresses %}
+    <form method="POST">
+        {% csrf_token %}
+        {% for address in addresses %}
+
+        <div class="address-card">
+            <input type="radio" name="address" value="{{ address.id }}" required >
+            <strong>{{ address.full_name }}</strong>
+            <p>{{ address.address_line }}</p>
+            <p>{{ address.city }},{{ address.state }} -{{ address.pincode }}</p>
+            <p>Phone: {{ address.phone }}</p>
+        </div>
+        <hr>
+
+        {% endfor %}
+        <button type="submit">Place Order</button>
+    </form>
+{% else %}
+    <p>You don't have any saved address.</p>
+    <a href="{% url 'add_address' %}">Add Address</a>
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'cart' %}" class="back-link">Back to Cart</a>
+
+</div>
+
+{% endblock %}

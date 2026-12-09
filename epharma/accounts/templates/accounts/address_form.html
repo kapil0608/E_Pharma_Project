@@ -1,0 +1,121 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .address-container {
+        max-width: 550px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .address-container h2 {
+        text-align: center;
+        color: #198754;
+        margin-bottom: 25px;
+    }
+
+    .address-container p {
+        margin-bottom: 18px;
+        color: #444;
+    }
+
+    .address-container label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .address-container input,
+    .address-container textarea,
+    .address-container select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 15px;
+        background-color: white;
+    }
+
+    .address-container input:focus,
+    .address-container textarea:focus,
+    .address-container select:focus {
+        outline: none;
+        border-color: #198754;
+        box-shadow: 0 0 5px rgba(25, 135, 84, 0.25);
+    }
+
+    .address-container button {
+        width: 100%;
+        padding: 12px;
+        background-color: #198754;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .address-container button:hover {
+        background-color: #146c43;
+    }
+
+    .address-container .back-link {
+        display: inline-block;
+        margin-top: 18px;
+        color: #198754;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .address-container .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .address-container .errorlist {
+        color: #dc3545;
+        font-size: 13px;
+        padding-left: 20px;
+    }
+
+    .address-container input[type="checkbox"] {
+        width: auto;
+        margin-right: 8px;
+    }
+
+    @media (max-width: 600px) {
+        .address-container {
+            margin: 20px 12px;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="address-container">
+
+    <h2>Address</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Address</button>
+    </form>
+
+    <a href="{% url 'profile' %}" class="back-link">
+        &larr; Back to Profile
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .login-container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-container h2 {
+        text-align: center;
+        color: #198754;
+        margin-bottom: 25px;
+    }
+
+    .login-container label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .login-container input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 18px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        font-size: 15px;
+    }
+
+    .login-container input:focus {
+        outline: none;
+        border-color: #198754;
+        box-shadow: 0 0 5px rgba(25, 135, 84, 0.25);
+    }
+
+    .login-container button {
+        width: 100%;
+        padding: 12px;
+        background-color: #198754;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .login-container button:hover {
+        background-color: #146c43;
+    }
+
+    .login-container .error-message {
+        padding: 10px;
+        margin-bottom: 15px;
+        color: #842029;
+        background-color: #f8d7da;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .login-container .register-link {
+        text-align: center;
+        margin-top: 20px;
+        margin-bottom: 0;
+        color: #555;
+    }
+
+    .login-container a {
+        color: #198754;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .login-container a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 500px) {
+        .login-container {
+            margin: 25px 15px;
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="login-container">
+
+    <h2>Login</h2>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="register-link">
+        Don't have an account?
+        <a href="{% url 'register' %}">Register</a>
+    </p>
+
+</div>
+
+{% endblock %}

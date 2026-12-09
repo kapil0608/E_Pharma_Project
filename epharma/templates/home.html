@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f9f4;
+        color: #333;
+    }
+
+    .home {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    h2 {
+        color: #198754;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .shop-btn {
+        display: inline-block;
+        background-color: #198754;
+        color: white;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .shop-btn:hover {
+        background-color: #146c43;
+    }
+</style>
+
+<div class="home">
+
+    <h2>Welcome to E-Pharma</h2>
+
+    <p>
+        Online pharmacy for medicines and healthcare products.
+    </p>
+
+    <a href="{% url 'medicine_list' %}" class="shop-btn">
+        Shop Medicines
+    </a>
+
+</div>
+
+{% endblock %}

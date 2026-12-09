@@ -1,0 +1,121 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .order-success {
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .order-success h2 {
+        text-align: center;
+        color: #198754;
+        margin-bottom: 15px;
+    }
+
+    .order-success > p {
+        color: #444;
+        font-size: 16px;
+        margin: 12px 0;
+        line-height: 1.6;
+    }
+
+    .order-success hr {
+        border: 0;
+        border-top: 1px solid #ddd;
+        margin: 25px 0;
+    }
+
+    .order-success h3 {
+        color: #198754;
+        margin-bottom: 18px;
+    }
+
+    .order-success .address-details {
+        background-color: #fff;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    .order-success .address-details p {
+        color: #555;
+        margin: 8px 0;
+    }
+
+    .order-success a {
+        display: inline-block;
+        padding: 11px 18px;
+        margin: 8px 5px 0 0;
+        background-color: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+    }
+
+    .order-success a:hover {
+        background-color: #146c43;
+    }
+
+    .order-success .profile-link {
+        background-color: #6c757d;
+    }
+
+    .order-success .profile-link:hover {
+        background-color: #565e64;
+    }
+
+    @media (max-width: 600px) {
+        .order-success {
+            margin: 20px 10px;
+            padding: 20px;
+        }
+
+        .order-success a {
+            display: block;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="order-success">
+
+    <h2>Order Placed Successfully!</h2>
+    <p>Thank you for your order.</p>
+    <p><strong>Order ID:</strong>{{ order.id }}</p>
+    <p><strong>Total Amount:</strong>₹{{ order.total_amount }}</p>
+    <p><strong>Status:</strong>{{ order.status }}</p>
+    <p><strong>Order Date:</strong>{{ order.created_at }}</p>
+
+    <hr>
+
+    <h3>Delivery Address</h3>
+
+    <div class="address-details">
+        <p><strong>{{ order.address.full_name }}</strong></p>
+        <p>{{ order.address.address_line }}</p>
+        <p>{{ order.address.city }},{{ order.address.state }} -{{ order.address.pincode }}</p>
+        <p>Phone: {{ order.address.phone }}</p>
+    </div>
+
+    <br>
+
+    <a href="{% url 'medicine_list' %}">Continue Shopping</a>
+
+    <br><br>
+
+    <a href="{% url 'profile' %}" class="profile-link">My Profile</a>
+
+</div>
+
+{% endblock %}
